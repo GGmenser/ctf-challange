@@ -21,3 +21,15 @@ TAGS
 peda-session-*.txt
 .gdb_history
 core
+
+exploit/mission_unhashable/src/vuln
+exploit/mission_unhashable/src/vuln.o
+
+exploit/private/*
+
+__pycache__/
+*.pyc
+
+.env
+.venv/
+
