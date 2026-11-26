@@ -1,4 +1,4 @@
-Name: Hidden Treasure
+# Name: Hidden Treasure
 
 Description
 -----------
