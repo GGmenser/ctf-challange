@@ -1,0 +1,11 @@
+services:
+  ctf:
+    build:
+      context: ..
+      dockerfile: src/Dockerfile
+    container_name: ctf_tac_challenge
+    ports:
+      - "2222:22"
+    cap_add:
+      - DAC_READ_SEARCH
+    restart: unless-stopped
