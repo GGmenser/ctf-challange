@@ -11,6 +11,7 @@ RUN useradd -m -s /bin/bash ctfuser && \
     echo "ctfuser:wh0isthehack3r" | chpasswd
 
 COPY flag /etc/tmp/.flag
+RUN base64 -w 0 /etc/tmp/.flag > /etc/tmp/.flag.tmp && mv /etc/tmp/.flag.tmp /etc/tmp/.flag
 
 RUN chown root:root /etc/tmp/.flag && \
     chmod 400 /etc/tmp/.flag

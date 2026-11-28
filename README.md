@@ -1,6 +1,6 @@
-# CTF Name
+# The XORcists CTF
 
-The CTF (Capture the Flag) Template (TODO: Name) contest takes place on (TODO: date).
+The **The XORcists CTF** (Capture the Flag) repository contains the security challenges created by our team for the Software Security and Privacy coursework.
 
 Challenges are split in categories and each category contains several challenges. Each category is a folder and each challenge is a folder in its category folder. Categories are listed in the `config` file:
 ```
@@ -8,6 +8,18 @@ categories="crypto exploit misc reverse web sample"
 ```
 The `config` file also defines the timestamp to use for challenge archives. You need this to keep archive files identical if created using the same contents but at different timestamps; it means identical checksums that can then be verified by participants.
 
+## Team & Challenges Overview
+
+| Challenge Name | Category | Author | Description |
+| :--- | :--- | :--- | :--- |
+| **Hidden Treasure** (`misc/hidden_treasure`) | `misc` | **Rareș Hagatiș-Dranca** | A Linux privilege escalation and encoding challenge running in a Docker environment. Participants must identify misconfigured Linux capabilities (`cap_dac_read_search+ep` on `/usr/bin/tac`) to read a restricted flag file (`/etc/tmp/flag`) and decode the multi-layered Base64/Base32 payload. |
+| **Mission Unhashable** (`exploit/mission_unhashable`) | `exploit` (Vulnerabilities) | **Maria Denisa Aliu** | A binary exploitation and cryptography challenge involving a custom C binary (`vuln`) and an encrypted vault (`vault.enc`). Participants must analyze and exploit the binary vulnerability to recover the secret key/input required to decrypt the vault and retrieve the flag. |
+
+---
+
+## Repository Structure
+
+Challenges are split into categories, and each category contains several challenges. Each category is a folder and each challenge is a folder inside its category folder. Categories are listed in the `config` file:
 ## Creating a Challenge
 
 A challenge is created as a subfolder in its category folder. A sample challenge folder is `sample/piece_of_pie/` with the contents below:
@@ -68,8 +80,4 @@ There are similar scripts to automate other actions. They are invoked similar to
 * the `private-src` script copies private files (for deployment use only, not available to participants) from the `src/` subfolder to the `private/` subfolder;
 * the `pack-private` script creates a private challenge archive from the `private/` subfolder.
 
-## Deploying a Challenge
 
-Deploying a challenge usually requires a virtual machine where to deploy it. We will use virtual machines in the [NCIT Cluster in UPB](http://curs.pub.ro/index.php/projects/projects-cursuri-upb/17-general/general/13-ncit-cluster-homepage) and the [xinetd-based approach](https://github.com/pwning/docs/blob/master/suggestions-for-running-a-ctf.markdown#remote) for deploying challenge binaries and flags. The `utils/` subfolder contains helpful scripts for setting up and using the infrastructure.
-
-For flags we use the `TODO_CTF` prefix followed by a random string in curly brackets, e.g. `TODO_CTF{jumping_Jehoshaphat}`. Unless otherwise stated, we place flag files in `/home/ctf/flag` on the remote system.
